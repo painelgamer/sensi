@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central Gamer Pro 2027 v5 — Painel Gamer Mobile</title>
+  <meta name="description" content="Ferramentas gratuitas para jogadores: sensibilidade, calibração, nicks e teste de conexão.">
+  <meta name="theme-color" content="#090b10">
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-2: #1a2130;
+      --border: #2a3447;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #ff334f;
+      --accent-dark: #c81e3a;
+      --neon-blue: #38bdf8;
+      --success: #22c55e;
+      --pink: #ff334f;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 14, 20, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-shadow: 0 0 16px rgba(255,51,79,.28);
+      letter-spacing: -0.01em;
+    }
+
+    .lang-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    nav.top-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav.top-nav a {
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    nav.top-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    nav.top-nav a.btn-apoiar-top {
+      background: linear-gradient(135deg, #991b1b, #ef233c);
+      border-color: #ff5368;
+      color: #fff;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: rgba(255, 51, 79, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent-dark);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--neon-blue); outline-offset: 3px; }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-success {
+      background: #15803d;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Bloco Bônus Suave (Encurtador único) */
+    .bonus-strip {
+      margin-top: 16px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .bonus-info {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .bonus-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fbbf24;
+      display: block;
+    }
+
+    .bonus-desc {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .btn-bonus {
+      text-decoration: none;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b0e14;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: transform 0.1s;
+    }
+
+    .btn-bonus:active {
+      transform: scale(0.98);
+    }
+
+    .sensi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .sensi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .sensi-name {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .sensi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #0f131c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .nick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .nick-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .net-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 520px) {
+      .net-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .backup-tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .backup-tools input { display:none; }
+    .status-note { border-left:3px solid var(--neon-blue); padding:9px 11px; background:rgba(56,189,248,.07); border-radius:8px; }
+    .vip-list { padding-left:20px; color:#cbd5e1; font-size:.88rem; display:grid; gap:6px; }
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    ol.guide-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* Área de Apoio ao Criador */
+    .support-card {
+      background: linear-gradient(145deg, #131823, #25151c);
+      border: 1px solid #ef233c;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(239, 35, 60, 0.16);
+    }
+
+    .support-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0 16px 0;
+    }
+
+    .support-badge {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .pix-box {
+      background: #0b0e14;
+      border: 1px dashed #ff5368;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pix-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pix-key {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: #f8fafc;
+      background: #1e293b;
+      padding: 8px 10px;
+      border-radius: 8px;
+      word-break: break-all;
+      flex: 1;
+    }
+
+    .copy-feedback {
+      display: none;
+      font-size: 0.84rem;
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    footer {
+      max-width: 820px;
+      margin: 20px auto 0 auto;
+      padding: 0 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    details p, details ul {
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    details ul {
+      padding-left: 18px;
+    }
+    [hidden] { display: none !important; }
+    .sup-card { margin-top: 12px; padding: 14px; border: 1px solid #334155; border-radius: 14px; text-align: center; }
+    .sup-title { display: block; color: #fff; font-size: 1rem; margin-bottom: 4px; }
+    .sup-btn { width: 100%; min-height: 48px; margin-top: 8px; border-radius: 12px; border: 2px solid #22c55e; background: transparent; color: #22c55e; font-weight: 800; font-size: .95rem; cursor: pointer; }
+    .mural { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0; }
+    .mural span { padding: 8px 14px; border-radius: 20px; border: 1px solid #ff5368; color: #fff; font-size: .9rem; }
+    .vip-card { border-color: #f5b82e; background: linear-gradient(160deg, rgba(245,184,46,.14), transparent); }
+    .vip-badge { display: inline-block; margin-bottom: 8px; padding: 3px 12px; border-radius: 12px; background: #f5b82e; color: #231600; font-size: .7rem; font-weight: 800; }
+    .vip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .vip-grid div { padding: 10px 6px; border-radius: 10px; background: #0d1018; color: #e2e8f0; font-size: .82rem; }
+    .vip-grid b { display: block; font-size: 1.4rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-title">Central Gamer Pro 2027 <span style="font-size:.72rem;color:var(--neon-blue)">v5</span></div>
+        <div class="lang-group">
+          <button type="button" class="lang-btn active" onclick="setLang('PT', this)">🇧🇷 PT</button>
+          <button type="button" class="lang-btn" onclick="setLang('EN', this)">🇺🇸 EN</button>
+          <button type="button" class="lang-btn" onclick="setLang('ES', this)">🇪🇸 ES</button>
+        </div>
+      </div>
+
+      <nav class="top-nav">
+        <a href="#sensi" data-i18n="navSensi">🎯 Sensi</a>
+        <a href="#nicks" data-i18n="navNicks">✨ Nicks</a>
+        <a href="#rede" data-i18n="navNet">📶 Rede</a>
+        <a href="#guia" data-i18n="navGuide">📘 Guia</a>
+        <a href="#apoio-criador" class="btn-apoiar-top" data-i18n="navSupport">💖 Apoiar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- SEÇÃO SENSI -->
+    <section id="sensi" class="card">
+      <h2 data-i18n="secConfig">⚙ Configurar Base</h2>
+
+      <div class="field-group">
+        <span class="field-label" data-i18n="lblGame">Jogo</span>
+        <div class="pill-group" id="game-pills">
+          <button type="button" class="pill active" data-val="Free Fire" onclick="selectPill('game', this)">Free Fire</button>
+          <button type="button" class="pill" data-val="COD Mobile" onclick="selectPill('game', this)">COD Mobile</button>
+          <button type="button" class="pill" data-val="Standoff 2" onclick="selectPill('game', this)">Standoff 2</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label" data-i18n="lblBrand">Marca do Aparelho</span>
+        <div class="pill-group" id="brand-pills">
+          <button type="button" class="pill active" data-val="Samsung" onclick="selectPill('brand', this)">Samsung</button>
+          <button type="button" class="pill" data-val="Motorola" onclick="selectPill('brand', this)">Motorola</button>
+          <button type="button" class="pill" data-val="Xiaomi / Redmi" onclick="selectPill('brand', this)">Xiaomi / Redmi</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="model-select" data-i18n="lblModel">Modelo do celular (30 perfis iniciais)</label>
+        <select id="model-select"></select>
+        <p class="note">Base inicial estimada por marca; o modelo ajuda a identificar seu aparelho, mas não representa medição individual.</p>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label" data-i18n="lblStyle">Estilo de Puxada</span>
+        <div class="pill-group" id="style-pills">
+          <button type="button" class="pill active" data-val="Equilibrada" onclick="selectPill('style', this)" data-i18n="stBal">Equilibrada</button>
+          <button type="button" class="pill" data-val="Tryhard (Rápida)" onclick="selectPill('style', this)" data-i18n="stTry">Tryhard (Rápida)</button>
+          <button type="button" class="pill" data-val="Precisão (Controle)" onclick="selectPill('style', this)" data-i18n="stPre">Precisão (Controle)</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn" onclick="generateSensi()" data-i18n="btnGenSensi">⚡ Gerar Sensibilidade Base</button>
+
+      <div style="margin-top: 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 data-i18n="secCurrent">🎚 Valores Atuais</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copySensi()" data-i18n="btnCopy">📋 Copiar</button>
+        </div>
+
+        <div class="sensi-grid" id="sensi-values"></div>
+
+        <div class="meta-bar">
+          <span><strong>DPI:</strong> <span data-i18n="dpiDefault">padrão do aparelho</span></span>
+          <span><strong data-i18n="fireBtn">Botão de Tiro:</strong> <span id="fire-btn-val">48%</span></span>
+        </div>
+
+        <p class="note">Importante: os 30 modelos estão catalogados, mas a base numérica é compartilhada por marca e jogo. Não são medições individuais nem configurações oficiais. Calibre no treinamento.</p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-success btn-sm" onclick="saveProfile()" data-i18n="btnSave">💾 Salvar Perfil</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="generateSensi()" data-i18n="btnReset">↩ Restaurar Inicial</button>
+        </div>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+      <!-- AJUSTE FINO -->
+      <div>
+        <h3 data-i18n="secFine">🧪 Ajuste Fino no Treino</h3>
+        <p class="note" style="margin-top:0; margin-bottom:10px;">Não existe sensi universal. Teste no treinamento e ajuste poucos pontos por vez.</p>
+        <div class="pill-group">
+          <button type="button" class="pill" onclick="quickAdjust(-3)" data-i18n="adjOver">⬆ Passou da cabeça</button>
+          <button type="button" class="pill" onclick="quickAdjust(3)" data-i18n="adjUnder">⬇ Ficou abaixo</button>
+          <button type="button" class="pill" onclick="quickAdjust(4)" data-i18n="adjSlow">🐢 Está lenta</button>
+          <button type="button" class="pill" onclick="quickAdjust(-4)" data-i18n="adjFast">⚡ Está rápida</button>
+        </div>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+      <!-- CALIBRAÇÃO QUE APRENDE -->
+      <div>
+        <h3 data-i18n="secCalib">🧠 Calibração que aprende com seus testes</h3>
+        <p class="note" style="margin-top:0; margin-bottom:12px;">Depois de testar no campo de treinamento, escolha qual controle está ajustando e registre o resultado. O site guarda o histórico deste aparelho e reduz o tamanho dos ajustes quando você repete o mesmo tipo de correção.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="calib-control" data-i18n="lblCtrl">Controle que você está testando</label>
+          <select id="calib-control"></select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label" data-i18n="lblStep">Tamanho inicial do ajuste</span>
+          <div class="pill-group" id="step-pills">
+            <button type="button" class="pill active" data-step="2" onclick="selectStep(2, this)">Pequeno · 2 pts</button>
+            <button type="button" class="pill" data-step="3" onclick="selectStep(3, this)">Médio · 3 pts</button>
+            <button type="button" class="pill" data-step="5" onclick="selectStep(5, this)">Maior · 5 pts</button>
+          </div>
+        </div>
+
+        <div class="pill-group" style="margin-bottom:10px;">
+          <button type="button" class="pill" onclick="recordCalibration('over')" data-i18n="cOver">⬆ Passou do alvo</button>
+          <button type="button" class="pill" onclick="recordCalibration('under')" data-i18n="cUnder">⬇ Ficou abaixo</button>
+          <button type="button" class="pill" onclick="recordCalibration('slow')" data-i18n="cSlow">🐢 Ficou lenta</button>
+          <button type="button" class="pill" onclick="recordCalibration('fast')" data-i18n="cFast">⚡ Ficou rápida</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="recordCalibration('good')" data-i18n="cGood">✓ Ficou boa — salvar</button>
+        </div>
+
+        <p style="font-size:0.85rem; color:#cbd5e1;" id="calib-status">Testes registrados: 0 — Aguardando teste</p>
+        <p class="note" id="calib-detail">Ainda não há resultados de calibração para esta combinação.</p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearCalibration()" data-i18n="btnClearCalib">Limpar aprendizado deste perfil</button>
+        </div>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+      <!-- PERFIS SALVOS -->
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 data-i18n="secSaved">📂 Perfis Salvos neste Aparelho</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearProfiles()" data-i18n="btnClear">Limpar</button>
+        </div>
+        <div id="saved-profiles-list" aria-live="polite">
+          <p class="note">Nenhum perfil salvo ainda.</p>
+        </div>
+        <div class="backup-tools">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportProfiles()">⬇ Exportar backup</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('import-profiles-file').click()">⬆ Importar backup</button>
+          <input id="import-profiles-file" type="file" accept="application/json,.json" onchange="importProfiles(event)" aria-label="Selecionar backup de perfis">
+        </div>
+        <p class="note">O backup contém somente os perfis salvos neste navegador. Guarde o arquivo em local seguro.</p>
+      </div>
+
+    </section>
+
+    <!-- BÔNUS ÚNICO: UM SÓ ENCURTADOR PARA O PACOTE COMPLETO -->
+    <section id="bonus-completo" class="card" hidden>
+      <h2 data-i18n="bTitle">🎁 Pacote Extra Central Gamer</h2>
+      <p class="note" style="margin-top:0" data-i18n="bText">Um único acesso reúne a tabela de DPI, HUD de 3 dedos, pack de símbolos e guia de otimização de rede/FPS. O encurtador aparece somente aqui; as ferramentas principais continuam livres e sem encurtador.</p>
+      <div class="bonus-strip" style="margin-top:12px">
+        <div class="bonus-info">
+          <span class="bonus-title" data-i18n="bName">📦 Pacote completo de bônus</span>
+          <span class="bonus-desc" data-i18n="bDesc">Link externo com publicidade antes do conteúdo. Você pode voltar ao site sem concluir a visita.</span>
+        </div>
+        <button type="button" class="btn-bonus" onclick="openBonusPack()" data-i18n="bAccess">📥 Acessar bônus</button>
+      </div>
+    </section>
+
+    <!-- SEÇÃO NICKS -->
+    <section id="nicks" class="card">
+      <h2 data-i18n="secNicks">✨ Gerador de Nicks & Símbolos</h2>
+      <p class="note" style="margin-top:0; margin-bottom:12px;">Digite seu nome ou tag para gerar combinações prontas para copiar.</p>
+
+      <div class="field-group">
+        <input type="text" id="nick-input" placeholder="Ex: Silva, Striker, Pro..." value="Striker" maxlength="20" />
+      </div>
+
+      <div class="field-group">
+        <div class="pill-group" id="nick-style-pills">
+          <button type="button" class="pill active" data-style="Tryhard" onclick="selectNickStyle('Tryhard', this)">Tryhard</button>
+          <button type="button" class="pill" data-style="Aesthetic" onclick="selectNickStyle('Aesthetic', this)">Aesthetic</button>
+          <button type="button" class="pill" data-style="Minimalista" onclick="selectNickStyle('Minimalista', this)">Minimalista</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn" onclick="generateNicks()" data-i18n="btnGenNicks">🎲 Gerar Novas Variações</button>
+      <div class="nick-list" id="nick-results"></div>
+    </section>
+
+
+    <section id="rede" class="card">
+      <h2 data-i18n="secNet">📱 Perfil do Aparelho & Rede</h2>
+
+      <div class="field-group">
+        <span class="field-label" data-i18n="lblDev">Dispositivo usado neste teste</span>
+        <div class="pill-group" id="device-pills">
+          <button type="button" class="pill active" onclick="selectSimplePill('device-pills', this)">Android</button>
+          <button type="button" class="pill" onclick="selectSimplePill('device-pills', this)">iPhone</button>
+          <button type="button" class="pill" onclick="selectSimplePill('device-pills', this)">PC Windows</button>
+          <button type="button" class="pill" onclick="selectSimplePill('device-pills', this)">Mac</button>
+          <button type="button" class="pill" onclick="selectSimplePill('device-pills', this)">Tablet</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label" data-i18n="lblConn">Tipo de conexão</span>
+        <div class="pill-group" id="conn-pills">
+          <button type="button" class="pill active" onclick="selectSimplePill('conn-pills', this)">Wi-Fi</button>
+          <button type="button" class="pill" onclick="selectSimplePill('conn-pills', this)">Dados móveis (4G/5G)</button>
+          <button type="button" class="pill" onclick="selectSimplePill('conn-pills', this)">Cabo / Ethernet</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn" id="btn-net-test" onclick="runNetworkTest()" data-i18n="btnNetTest">🚀 Medir resposta da conexão (6 amostras)</button>
+
+      <div class="net-stats">
+        <div class="stat-box"><span class="stat-label" data-i18n="netAvg">Média</span><span class="stat-value" id="net-avg">—</span></div>
+        <div class="stat-box"><span class="stat-label" data-i18n="netBest">Melhor</span><span class="stat-value" id="net-best">—</span></div>
+        <div class="stat-box"><span class="stat-label" data-i18n="netWorst">Pior</span><span class="stat-value" id="net-worst">—</span></div>
+        <div class="stat-box"><span class="stat-label">Jitter</span><span class="stat-value" id="net-jitter">—</span></div>
+      </div>
+
+      <p class="note">Importante: o navegador cronometra uma requisição opaca a um servidor externo; não consegue confirmar o status HTTP, não mede ping ICMP nem o ping real do servidor do jogo.</p>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 data-i18n="secNetHist">📋 Histórico neste aparelho</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearNetHistory()" data-i18n="btnClearHist">Limpar histórico</button>
+        </div>
+        <div id="net-history-list">
+          <p class="note">Nenhum teste realizado ainda.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SEÇÃO GUIA -->
+    <section id="guia" class="card">
+      <h2 data-i18n="secGuide">📘 Como Calibrar Passo a Passo</h2>
+      <ol class="guide-list">
+        <li><strong>Use a mesma arma e mira</strong> durante toda a sessão de testes no modo Treinamento.</li>
+        <li><strong>Observe o comportamento do tiro:</strong> veja se a mira ultrapassa a cabeça ou gruda abaixo do alvo.</li>
+        <li><strong>Altere somente um controle por vez</strong>, em passos pequenos de 2 a 5 pontos.</li>
+        <li><strong>Repita o teste antes de mexer em outro valor</strong>; se o encaixe piorar, volte ao número anterior.</li>
+        <li><strong>Não copie DPI ou HUD de outro aparelho</strong> como se fossem universais — telas têm taxas de amostragem de toque diferentes.</li>
+      </ol>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+      <h3 data-i18n="secClean">🛡 Transparência & Uso Limpo</h3>
+      <p class="note" style="margin-top:0;">Dicas gratuitas para organizar seus treinos. Sem apostas, sem modificações proibidas nos arquivos do jogo e sem recompensas aleatórias.</p>
+    </section>
+
+    <!-- ÁREA DE APOIO AO CRIADOR (PIX) -->
+    <section id="apoio-criador" class="support-card">
+      <h2 style="color:#ff5368;" data-i18n="secSupport">💖 Apoie o Central Gamer Pro 2027</h2>
+      <p style="font-size:0.93rem; color:#e2e8f0; margin-bottom:10px;">
+        Todas as ferramentas de sensibilidade, calibração, gerador de nicks e teste de rede são <strong>100% gratuitas</strong>. Se o painel ajudou nos seus treinos, apoie o projeto com qualquer valor a partir de <strong>R$ 1,00</strong> para manter o site no ar e financiar novas atualizações!
+      </p>
+
+      <p class="note" style="margin:0 0 12px">Sugestões de apoio: R$ 1, R$ 2, R$ 5 ou outro valor voluntário. Escolha o valor diretamente no aplicativo do seu banco.</p>
+
+      <div class="pix-box">
+        <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; color:#94a3b8; font-weight:700;" data-i18n="pixLabel">Chave Pix (Aleatória)</span>
+        <div class="pix-row">
+          <code class="pix-key" id="chave-pix-texto">b98326fc-5f59-4b45-bdb1-d3548633f9ea</code>
+          <button type="button" class="btn" id="btn-copiar-pix" onclick="copiarChavePix()" data-i18n="btnCopyPix">📋 Copiar Chave</button>
+        </div>
+        <span class="copy-feedback" id="msg-pix-copiado">✓ Chave Pix copiada! Abra o app do seu banco e cole na área Pix.</span>
+      </div>
+
+      <div class="sup-card">
+        <strong class="sup-title">🤝 Apoie sem gastar</strong>
+        <p class="note">Mandar o site para a guilda já ajuda muito.</p>
+        <button type="button" class="sup-btn" onclick="compartilharSite()">📤 Compartilhar o site</button>
+      </div>
+
+      <div class="sup-card">
+        <strong class="sup-title">🏆 Mural de Apoiadores</strong>
+        <div id="mural" class="mural"></div>
+        <p class="note">Só entra no mural quem pedir. Use apelido, nunca nome completo.</p>
+      </div>
+
+      <div class="sup-card vip-card">
+        <span class="vip-badge">EM BREVE</span>
+        <strong class="sup-title">👑 Central VIP</strong>
+        <p class="note">Ideias em preparação. As funções principais continuam gratuitas.</p>
+        <div class="vip-grid">
+          <div><b>🎨</b><span>Temas exclusivos</span></div>
+          <div><b>📦</b><span>Pacotes extras</span></div>
+          <div><b>🎯</b><span>Mais perfis de sensi</span></div>
+          <div><b>⭐</b><span>Área de benefícios</span></div>
+        </div>
+        <p class="note status-note">O VIP ainda não está à venda. Não envie Pix em troca de VIP.</p>
+      </div>
+
+      <p class="note" style="text-align:center; margin-top:12px;">
+        Apoio totalmente voluntário. O acesso às ferramentas principais continua livre para todos.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div style="margin-bottom:14px;">
+      <strong style="color:#fff; font-size:1rem;">Central Gamer Pro 2027 · v5</strong>
+      <p>Ferramentas gratuitas para apoiar seus treinos. Os perfis de sensibilidade são estimativas iniciais, não configurações oficiais.</p>
+    </div>
+
+    <details>
+      <summary>Sobre o Central Gamer Pro</summary>
+      <p>O Central Gamer Pro reúne ferramentas simples para jogadores: gerador de valores iniciais de sensibilidade, calibração manual com feedback, gerador de nicks, medição de resposta HTTP da conexão e orientações de treino.</p>
+      <p>O projeto é independente e não é afiliado, patrocinado ou oficialmente associado à Garena, Activision, Valve, Samsung, Motorola ou Xiaomi. Marcas e nomes de jogos pertencem aos seus respectivos titulares.</p>
+    </details>
+
+    <details>
+      <summary>Política de Privacidade</summary>
+      <p><strong>Versão:</strong> 31 de dezembro de 2026 — v5.</p>
+      <p><strong>Dados armazenados no aparelho:</strong> Esta versão não exige cadastro. Perfis salvos, histórico de testes de rede e dados de calibração são armazenados localmente no navegador por meio de localStorage e podem ser apagados a qualquer momento pelo próprio usuário.</p>
+      <p><strong>Link externo de bônus:</strong> existe apenas um acesso externo para o pacote completo de materiais extras. Ele pode exibir publicidade de terceiros. As ferramentas principais não dependem desse link.</p>
+    </details>
+
+    <details>
+      <summary>Termos de Uso</summary>
+      <p>Ao utilizar o site, você concorda em usá-lo de forma lícita e responsável. As ferramentas são fornecidas para fins informativos e de apoio à organização dos treinos.</p>
+      <ul>
+        <li>Os valores de sensibilidade são pontos de partida estimados, não configurações oficiais.</li>
+        <li>A calibração depende das avaliações manuais informadas pelo usuário; o site não lê dados internos do jogo.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Contato e suporte</summary>
+      <p>Para dúvidas, sugestões ou feedback sobre as ferramentas, acompanhe as atualizações e interaja pelos comentários nos canais oficiais do projeto Central Gamer Pro 2027. Não envie dados pessoais ou informações sensíveis em espaços públicos.</p>
+      <p id="contato-email" hidden>E-mail: <a style="color:inherit"></a></p>
+    </details>
+
+    <p style="margin-top:14px; text-align:center;">© 2026 Central Gamer Pro v5. Projeto independente.</p>
+  </footer>
+
+  <script>
+    // V5: configure aqui somente o link FINAL gerado pelo encurtador para o pacote de bônus.
+    // Não use o endereço interno da conta (ex.: /member/users/referrals).
+    // Enquanto estiver vazio, o botão informa que o pacote ainda não foi publicado.
+    const BONUS_PACK_URL = "https://seulink.online/87G1K9G5";
+    // Seu e-mail para contato. Enquanto estiver vazio, não aparece no site.
+    const EMAIL_CONTATO = "";
+    // Apelidos de quem PEDIU para aparecer no mural. Ex.: ["Striker", "Lobo27"]
+    const APOIADORES = [];
+
+    function openBonusPack() {
+      if (!BONUS_PACK_URL || !/^https:\/\//i.test(BONUS_PACK_URL) || BONUS_PACK_URL.includes("SEU_LINK")) {
+        alert("O link único do pacote de bônus ainda não foi configurado. As ferramentas gratuitas continuam funcionando normalmente.");
+        return;
+      }
+      window.open(BONUS_PACK_URL, "_blank", "noopener,noreferrer");
+    }
+
+    const translations = {
+      PT: {
+        navSensi: "🎯 Sensi", navNicks: "✨ Nicks", navNet: "📶 Rede", navGuide: "📘 Guia", navSupport: "💖 Apoiar",
+        secConfig: "⚙ Configurar Base", lblGame: "Jogo", lblBrand: "Marca do Aparelho", lblModel: "Modelo do celular (30 perfis iniciais)",
+        lblStyle: "Estilo de Puxada", stBal: "Equilibrada", stTry: "Tryhard (Rápida)", stPre: "Precisão (Controle)",
+        btnGenSensi: "⚡ Gerar Sensibilidade Base", secCurrent: "🎚 Valores Atuais", btnCopy: "📋 Copiar",
+        dpiDefault: "padrão do aparelho", fireBtn: "Botão de Tiro:", btnSave: "💾 Salvar Perfil", btnReset: "↩ Restaurar Inicial",
+        secFine: "🧪 Ajuste Fino no Treino", adjOver: "⬆ Passou da cabeça", adjUnder: "⬇ Ficou abaixo", adjSlow: "🐢 Está lenta", adjFast: "⚡ Está rápida",
+        secCalib: "🧠 Calibração que aprende com seus testes", lblCtrl: "Controle que você está testando", lblStep: "Tamanho inicial do ajuste",
+        cOver: "⬆ Passou do alvo", cUnder: "⬇ Ficou abaixo", cSlow: "🐢 Ficou lenta", cFast: "⚡ Ficou rápida", cGood: "✓ Ficou boa — salvar",
+        btnClearCalib: "Limpar aprendizado deste perfil", secSaved: "📂 Perfis Salvos neste Aparelho", btnClear: "Limpar",
+        secNicks: "✨ Gerador de Nicks & Símbolos", btnGenNicks: "🎲 Gerar Novas Variações",
+        secNet: "📱 Perfil do Aparelho & Rede", lblDev: "Dispositivo usado neste teste", lblConn: "Tipo de conexão",
+        btnNetTest: "🚀 Medir resposta da conexão (6 amostras)", netAvg: "Média", netBest: "Melhor", netWorst: "Pior",
+        secNetHist: "📋 Histórico neste aparelho", btnClearHist: "Limpar histórico",
+        secGuide: "📘 Como Calibrar Passo a Passo", secClean: "🛡 Transparência & Uso Limpo",
+        secSupport: "💖 Apoie o Central Gamer Pro 2027", pixLabel: "Chave Pix (Aleatória)", btnCopyPix: "📋 Copiar Chave",
+        bBtn: "📥 Baixar Bônus"
+      },
+      EN: {
+        bTitle: "🎁 Central Gamer Extra Pack", bText: "A single link brings the DPI table, 3-finger HUD, symbol pack and network/FPS optimization guide. The shortener appears only here; the main tools stay free and without it.",
+        bName: "📦 Full bonus pack", bDesc: "External link with ads before the content. You can come back without finishing the visit.", bAccess: "📥 Get bonus",
+        navSensi: "🎯 Sensi", navNicks: "✨ Nicks", navNet: "📶 Network", navGuide: "📘 Guide", navSupport: "💖 Support",
+        secConfig: "⚙ Base Setup", lblGame: "Game", lblBrand: "Device Brand", lblModel: "Phone Model (30 initial profiles)",
+        lblStyle: "Drag Style", stBal: "Balanced", stTry: "Tryhard (Fast)", stPre: "Precision (Control)",
+        btnGenSensi: "⚡ Generate Base Sensitivity", secCurrent: "🎚 Current Values", btnCopy: "📋 Copy",
+        dpiDefault: "device default", fireBtn: "Fire Button:", btnSave: "💾 Save Profile", btnReset: "↩ Reset Initial",
+        secFine: "🧪 Fine Tuning in Training", adjOver: "⬆ Over head", adjUnder: "⬇ Below target", adjSlow: "🐢 Too slow", adjFast: "⚡ Too fast",
+        secCalib: "🧠 Adaptive Calibration", lblCtrl: "Control being tested", lblStep: "Initial step size",
+        cOver: "⬆ Overshot", cUnder: "⬇ Undershot", cSlow: "🐢 Too slow", cFast: "⚡ Too fast", cGood: "✓ Feels good — save",
+        btnClearCalib: "Clear profile learning", secSaved: "📂 Saved Profiles on Device", btnClear: "Clear",
+        secNicks: "✨ Nickname & Symbol Generator", btnGenNicks: "🎲 Generate New Variations",
+        secNet: "📱 Device & Network Profile", lblDev: "Device used in test", lblConn: "Connection type",
+        btnNetTest: "🚀 Measure connection response (6 samples)", netAvg: "Average", netBest: "Best", netWorst: "Worst",
+        secNetHist: "📋 History on this device", btnClearHist: "Clear history",
+        secGuide: "📘 Step-by-Step Calibration Guide", secClean: "🛡 Transparency & Fair Play",
+        secSupport: "💖 Support Central Gamer Pro 2027", pixLabel: "Pix Key (Random)", btnCopyPix: "📋 Copy Key",
+        bBtn: "📥 Get Bonus"
+      },
+      ES: {
+        bTitle: "🎁 Paquete Extra Central Gamer", bText: "Un solo acceso reúne la tabla de DPI, HUD de 3 dedos, pack de símbolos y guía para optimizar red/FPS. El acortador aparece solo aquí; las herramientas principales siguen libres y sin él.",
+        bName: "📦 Paquete completo de bono", bDesc: "Enlace externo con publicidad antes del contenido. Puedes volver al sitio sin completar la visita.", bAccess: "📥 Acceder al bono",
+        navSensi: "🎯 Sensi", navNicks: "✨ Nicks", navNet: "📶 Red", navGuide: "📘 Guía", navSupport: "💖 Apoyar",
+        secConfig: "⚙ Configurar Base", lblGame: "Juego", lblBrand: "Marca del Dispositivo", lblModel: "Modelo de celular (30 perfiles)",
+        lblStyle: "Estilo de Disparo", stBal: "Equilibrada", stTry: "Tryhard (Rápida)", stPre: "Precisión (Control)",
+        btnGenSensi: "⚡ Generar Sensibilidad Base", secCurrent: "🎚 Valores Actuales", btnCopy: "📋 Copiar",
+        dpiDefault: "predeterminado", fireBtn: "Botón de Disparo:", btnSave: "💾 Guardar Perfil", btnReset: "↩ Restaurar Inicial",
+        secFine: "🧪 Ajuste Fino en Entrenamiento", adjOver: "⬆ Pasó la cabeza", adjUnder: "⬇ Quedó abajo", adjSlow: "🐢 Está lenta", adjFast: "⚡ Está rápida",
+        secCalib: "🧠 Calibración Adaptativa", lblCtrl: "Control que estás probando", lblStep: "Tamaño inicial de ajuste",
+        cOver: "⬆ Pasó el objetivo", cUnder: "⬇ Quedó abajo", cSlow: "🐢 Quedó lenta", cFast: "⚡ Quedó rápida", cGood: "✓ Quedó bien — guardar",
+        btnClearCalib: "Limpiar aprendizaje", secSaved: "📂 Perfiles Guardados", btnClear: "Limpiar",
+        secNicks: "✨ Generador de Nicks y Símbolos", btnGenNicks: "🎲 Generar Variaciones",
+        secNet: "📱 Perfil de Dispositivo y Red", lblDev: "Dispositivo usado", lblConn: "Tipo de conexión",
+        btnNetTest: "🚀 Medir respuesta de conexión (6 muestras)", netAvg: "Promedio", netBest: "Mejor", netWorst: "Peor",
+        secNetHist: "📋 Historial en este dispositivo", btnClearHist: "Limpiar historial",
+        secGuide: "📘 Cómo Calibrar Paso a Paso", secClean: "🛡 Transparencia y Juego Limpio",
+        secSupport: "💖 Apoya a Central Gamer Pro 2027", pixLabel: "Clave Pix (Aleatoria)", btnCopyPix: "📋 Copiar Clave",
+        bBtn: "📥 Descargar Bono"
+      }
+    };
+
+    const modelsByBrand = {
+      "Samsung": [
+        "Galaxy A14", "Galaxy A15", "Galaxy A24", "Galaxy A25", "Galaxy A34",
+        "Galaxy A35", "Galaxy A54", "Galaxy A55", "Galaxy M14", "Galaxy S23 FE"
+      ],
+      "Motorola": [
+        "Moto G14", "Moto G24", "Moto G34", "Moto G54", "Moto G84",
+        "Moto G73", "Edge 30 Neo", "Edge 40 Neo", "Edge 40", "Edge 50 Fusion"
+      ],
+      "Xiaomi / Redmi": [
+        "Redmi 12", "Redmi 13C", "Redmi Note 11", "Redmi Note 12", "Redmi Note 12S",
+        "Redmi Note 13", "Redmi Note 13 Pro", "POCO X5", "POCO X5 Pro", "POCO X6 Pro"
+      ]
+    };
+
+    const controlsByGame = {
+      "Free Fire": ["Geral", "Ponto Vermelho", "Mira 2x", "Mira 4x", "Mira AWM", "Olhadinha"],
+      "COD Mobile": ["Padrão", "Mira (ADS)", "Mira Tática", "Sniper", "Giroscópio"],
+      "Standoff 2": ["Sensibilidade Geral", "Sensibilidade com Mira", "Aceleração"]
+    };
+
+    let state = {
+      game: "Free Fire",
+      brand: "Samsung",
+      style: "Equilibrada",
+      step: 2,
+      nickStyle: "Tryhard",
+      sensi: {}
+    };
+
+    function populateModels() {
+      const sel = document.getElementById("model-select");
+      sel.innerHTML = "";
+      modelsByBrand[state.brand].forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        sel.appendChild(opt);
+      });
+    }
+
+    function populateCalibControls() {
+      const sel = document.getElementById("calib-control");
+      sel.innerHTML = "";
+      controlsByGame[state.game].forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
+      });
+      updateCalibUI();
+    }
+
+    function selectPill(group, el) {
+      el.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      state[group] = el.dataset.val;
+      if (group === "brand") populateModels();
+      if (group === "game") populateCalibControls();
+      generateSensi();
+    }
+
+    function selectSimplePill(containerId, el) {
+      document.getElementById(containerId).querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function selectStep(stepVal, el) {
+      state.step = stepVal;
+      document.getElementById("step-pills").querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function generateSensi() {
+      const styleOffset = state.style === "Tryhard (Rápida)" ? 14 : state.style === "Precisão (Controle)" ? -12 : 0;
+      const brandOffset = state.brand === "Xiaomi / Redmi" ? 6 : state.brand === "Motorola" ? 3 : 0;
+
+      if (state.game === "Free Fire") {
+        const clamp = v => Math.max(40, Math.min(200, v));
+        state.sensi = {
+          "Geral": clamp(158 + styleOffset + brandOffset),
+          "Ponto Vermelho": clamp(146 + styleOffset + brandOffset),
+          "Mira 2x": clamp(152 + styleOffset + brandOffset),
+          "Mira 4x": clamp(140 + styleOffset + brandOffset),
+          "Mira AWM": clamp(68 + Math.round(styleOffset / 2)),
+          "Olhadinha": clamp(120 + styleOffset)
+        };
+        document.getElementById("fire-btn-val").textContent = state.style === "Tryhard (Rápida)" ? "44%" : "48%";
+      } else if (state.game === "COD Mobile") {
+        const clamp = v => Math.max(20, Math.min(300, v));
+        state.sensi = {
+          "Padrão": clamp(115 + styleOffset + brandOffset),
+          "Mira (ADS)": clamp(128 + styleOffset + brandOffset),
+          "Mira Tática": clamp(95 + styleOffset),
+          "Sniper": clamp(62 + Math.round(styleOffset / 2)),
+          "Giroscópio": clamp(110 + styleOffset)
+        };
+        document.getElementById("fire-btn-val").textContent = "52%";
+      } else {
+        const clamp = v => Math.max(0.5, Math.min(4.0, Number(v.toFixed(2))));
+        const delta = styleOffset * 0.02 + brandOffset * 0.01;
+        state.sensi = {
+          "Sensibilidade Geral": clamp(2.15 + delta),
+          "Sensibilidade com Mira": clamp(1.85 + delta),
+          "Aceleração": clamp(0.25 + (state.style === "Tryhard (Rápida)" ? 0.15 : 0))
+        };
+        document.getElementById("fire-btn-val").textContent = "50%";
+      }
+      renderSensi();
+    }
+
+    function renderSensi() {
+      const grid = document.getElementById("sensi-values");
+      grid.innerHTML = "";
+      Object.entries(state.sensi).forEach(([k, v]) => {
+        const box = document.createElement("div");
+        box.className = "sensi-box";
+        [["sensi-name", k], ["sensi-val", v]].forEach(([classe, texto]) => {
+          const span = document.createElement("span");
+          span.className = classe; span.textContent = texto; box.appendChild(span);
+        });
+        grid.appendChild(box);
+      });
+    }
+
+    function quickAdjust(delta) {
+      Object.keys(state.sensi).forEach(k => {
+        if (state.game === "Standoff 2") {
+          state.sensi[k] = Number(Math.max(0.2, Math.min(4.5, state.sensi[k] + delta * 0.05)).toFixed(2));
+        } else {
+          const max = state.game === "Free Fire" ? 200 : 300;
+          state.sensi[k] = Math.max(10, Math.min(max, state.sensi[k] + delta));
+        }
+      });
+      renderSensi();
+    }
+
+    function copySensi() {
+      const model = document.getElementById("model-select").value;
+      const lines = Object.entries(state.sensi).map(([k, v]) => `${k}: ${v}`).join(" | ");
+      const text = `Central Gamer Pro 2027 | ${state.game} (${model} - ${state.style}): ${lines}`;
+      copyTextFallback(text, () => alert("Sensibilidade copiada!"));
+    }
+
+    function saveProfile() {
+      const model = document.getElementById("model-select").value;
+      const saved = JSON.parse(localStorage.getItem("cgp_profiles") || "[]");
+      saved.unshift({ id: Date.now(), game: state.game, model, style: state.style, sensi: { ...state.sensi } });
+      localStorage.setItem("cgp_profiles", JSON.stringify(saved.slice(0, 10)));
+      renderProfiles();
+    }
+
+    function renderProfiles() {
+      const list = document.getElementById("saved-profiles-list");
+      const saved = JSON.parse(localStorage.getItem("cgp_profiles") || "[]");
+      if (!saved.length) {
+        list.innerHTML = `<p class="note">Nenhum perfil salvo ainda.</p>`;
+        return;
+      }
+      list.innerHTML = "";
+      saved.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "saved-item";
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = `${item.game} — ${item.model} (${item.style})`;
+        const detail = document.createElement("div");
+        detail.style.color = "var(--muted)";
+        detail.textContent = Object.entries(item.sensi || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
+        info.append(title, document.createElement("br"), detail);
+        const actions = document.createElement("div");
+        actions.className = "btn-row";
+        const load = document.createElement("button");
+        load.type = "button"; load.className = "btn btn-secondary btn-sm"; load.textContent = "Carregar";
+        load.addEventListener("click", () => loadProfile(item.id));
+        const remove = document.createElement("button");
+        remove.type = "button"; remove.className = "btn btn-secondary btn-sm"; remove.textContent = "Excluir";
+        remove.addEventListener("click", () => deleteProfile(item.id));
+        actions.append(load, remove);
+        div.append(info, actions);
+        list.appendChild(div);
+      });
+    }
+
+    function loadProfile(id) {
+      const saved = JSON.parse(localStorage.getItem("cgp_profiles") || "[]");
+      const item = saved.find(profile => profile.id === id);
+      if (!item) return;
+      state.game = item.game; state.style = item.style;
+      const gameBtn = [...document.querySelectorAll("#game-pills .pill")].find(btn => btn.dataset.val === item.game);
+      if (gameBtn) selectPill("game", gameBtn);
+      const model = document.getElementById("model-select");
+      const brand = item.model.toLowerCase().includes("redmi") || item.model.toLowerCase().includes("poco") ? "Xiaomi / Redmi" : item.model.toLowerCase().includes("moto") || item.model.toLowerCase().includes("edge") ? "Motorola" : "Samsung";
+      const brandBtn = [...document.querySelectorAll("#brand-pills .pill")].find(btn => btn.dataset.val === brand);
+      if (brandBtn) selectPill("brand", brandBtn);
+      model.value = item.model;
+      const styleBtn = [...document.querySelectorAll("#style-pills .pill")].find(btn => btn.dataset.val === item.style);
+      if (styleBtn) {
+        document.querySelectorAll("#style-pills .pill").forEach(btn => btn.classList.remove("active"));
+        styleBtn.classList.add("active");
+      }
+      state.style = item.style;
+      state.sensi = { ...item.sensi };
+      renderSensi();
+      document.getElementById("sensi").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function deleteProfile(id) {
+      if (!confirm("Excluir este perfil salvo?")) return;
+      const saved = JSON.parse(localStorage.getItem("cgp_profiles") || "[]");
+      localStorage.setItem("cgp_profiles", JSON.stringify(saved.filter(profile => profile.id !== id)));
+      renderProfiles();
+    }
+
+    function clearProfiles() {
+      if (!confirm("Apagar todos os perfis salvos neste aparelho?")) return;
+      localStorage.removeItem("cgp_profiles");
+      renderProfiles();
+    }
+
+    function exportProfiles() {
+      try {
+        const profiles = JSON.parse(localStorage.getItem("cgp_profiles") || "[]");
+        if (!profiles.length) { alert("Você ainda não tem perfis salvos para exportar."); return; }
+        const payload = { app: "Central Gamer Pro", version: 5, exportedAt: new Date().toISOString(), profiles };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "central-gamer-pro-backup.json";
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      } catch (error) { alert("Não foi possível exportar os perfis deste navegador."); }
+    }
+
+    function importProfiles(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) { alert("O backup é muito grande. Selecione um arquivo de até 2 MB."); event.target.value = ""; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          const incoming = Array.isArray(parsed) ? parsed : parsed.profiles;
+          if (!Array.isArray(incoming)) throw new Error("Formato inválido");
+          const valid = incoming.filter(item => item && typeof item === "object" && item.game && item.model && item.sensi && typeof item.sensi === "object");
+          if (!valid.length) throw new Error("Nenhum perfil válido");
+          const current = JSON.parse(localStorage.getItem("cgp_profiles") || "[]");
+          const merged = [...valid, ...current].slice(0, 10);
+          localStorage.setItem("cgp_profiles", JSON.stringify(merged));
+          renderProfiles();
+          alert(`${Math.min(valid.length, 10)} perfil(is) importado(s). O limite local é de 10 perfis.`);
+        } catch (error) { alert("Esse arquivo não parece ser um backup válido do Central Gamer Pro."); }
+        event.target.value = "";
+      };
+      reader.onerror = () => alert("Não foi possível ler o arquivo selecionado.");
+      reader.readAsText(file);
+    }
+
+    function getCalibKey() {
+      const model = document.getElementById("model-select").value;
+      const ctrl = document.getElementById("calib-control").value;
+      return `${state.game}_${model}_${ctrl}`;
+    }
+
+    function recordCalibration(type) {
+      const ctrl = document.getElementById("calib-control").value;
+      const store = JSON.parse(localStorage.getItem("cgp_calib") || "{}");
+      const key = getCalibKey();
+      const entry = store[key] || { count: 0, lastType: null, currentStep: state.step };
+
+      entry.count += 1;
+      if (entry.lastType === type && type !== "good") {
+        entry.currentStep = Math.max(1, entry.currentStep - 1);
+      } else if (type !== "good") {
+        entry.currentStep = state.step;
+      }
+      entry.lastType = type;
+
+      const sign = (type === "under" || type === "slow") ? 1 : (type === "over" || type === "fast") ? -1 : 0;
+      if (sign !== 0 && state.sensi[ctrl] !== undefined) {
+        if (state.game === "Standoff 2") {
+          state.sensi[ctrl] = Number(Math.max(0.2, Math.min(4.5, state.sensi[ctrl] + sign * entry.currentStep * 0.04)).toFixed(2));
+        } else {
+          const max = state.game === "Free Fire" ? 200 : 300;
+          state.sensi[ctrl] = Math.max(10, Math.min(max, state.sensi[ctrl] + sign * entry.currentStep));
+        }
+        renderSensi();
+      }
+
+      store[key] = entry;
+      localStorage.setItem("cgp_calib", JSON.stringify(store));
+      updateCalibUI();
+    }
+
+    function updateCalibUI() {
+      const store = JSON.parse(localStorage.getItem("cgp_calib") || "{}");
+      const entry = store[getCalibKey()];
+      const statusEl = document.getElementById("calib-status");
+      const detailEl = document.getElementById("calib-detail");
+
+      if (!entry) {
+        statusEl.textContent = "Testes registrados: 0 — Aguardando teste";
+        detailEl.textContent = "Ainda não há resultados de calibração para esta combinação.";
+      } else {
+        statusEl.textContent = `Testes registrados: ${entry.count} — Passo adaptativo atual: ${entry.currentStep} pt(s)`;
+        detailEl.textContent = entry.lastType === "good"
+          ? "Último teste marcado como ideal. Salve o perfil para não perder."
+          : "Ajuste aplicado automaticamente com base no seu feedback.";
+      }
+    }
+
+    function clearCalibration() {
+      const store = JSON.parse(localStorage.getItem("cgp_calib") || "{}");
+      delete store[getCalibKey()];
+      localStorage.setItem("cgp_calib", JSON.stringify(store));
+      updateCalibUI();
+    }
+
+    function selectNickStyle(style, el) {
+      state.nickStyle = style;
+      document.getElementById("nick-style-pills").querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      generateNicks();
+    }
+
+    function generateNicks() {
+      const raw = (document.getElementById("nick-input").value || "Player").trim();
+      const templates = {
+        "Tryhard": [
+          `么 ${raw} 么`, `꧁༒${raw}༒꧂`, `⚡${raw.toUpperCase()}ˢˣ`, `×͜× ${raw} 亗`, `ᴿᴶ・${raw}☂`
+        ],
+        "Aesthetic": [
+          `✧ ${raw.toLowerCase()} ✧`, `˚₊· ͟͟͞͞➳❥ ${raw}`, `☁️ ${raw} ₊˚`, `꒰ ${raw} ꒱`, `♡ ${raw.toLowerCase()} ♡`
+        ],
+        "Minimalista": [
+          `${raw}.exe`, `z${raw}_`, `${raw}27`, `iAm${raw}`, `${raw}・pro`
+        ]
+      };
+      const container = document.getElementById("nick-results");
+      container.innerHTML = "";
+      templates[state.nickStyle].forEach(nick => {
+        const row = document.createElement("div");
+        row.className = "nick-item";
+        const label = document.createElement("span");
+        label.textContent = nick;
+        const copy = document.createElement("button");
+        copy.type = "button"; copy.className = "btn btn-secondary btn-sm"; copy.textContent = "Copiar";
+        copy.addEventListener("click", () => copyTextFallback(nick, () => { copy.textContent = "✓ Copiado"; }));
+        row.append(label, copy);
+        container.appendChild(row);
+      });
+    }
+
+    async function runNetworkTest() {
+      const btn = document.getElementById("btn-net-test");
+      btn.disabled = true;
+      btn.textContent = "⏳ Medindo 6 amostras...";
+
+      const samples = [];
+      for (let i = 0; i < 6; i++) {
+        const start = performance.now();
+        try {
+          await fetch("https://www.gstatic.com/generate_204?t=" + Date.now() + "_" + i, { mode: "no-cors", cache: "no-store" });
+          samples.push(Math.round(performance.now() - start));
+        } catch (e) {
+          // amostra que falhou não entra na conta
+        }
+      }
+
+      if (samples.length < 2) {
+        ["net-avg", "net-best", "net-worst", "net-jitter"].forEach(id => { document.getElementById(id).textContent = "—"; });
+        btn.disabled = false;
+        btn.textContent = "🚀 Medir resposta da conexão (6 amostras)";
+        alert("Sem conexão. Verifique a internet e tente de novo.");
+        return;
+      }
+
+      const avg = Math.round(samples.reduce((a, b) => a + b, 0) / samples.length);
+      const best = Math.min(...samples);
+      const worst = Math.max(...samples);
+      const jitter = Math.round(samples.slice(1).reduce((acc, val, idx) => acc + Math.abs(val - samples[idx]), 0) / (samples.length - 1));
+
+      document.getElementById("net-avg").textContent = avg + " ms";
+      document.getElementById("net-best").textContent = best + " ms";
+      document.getElementById("net-worst").textContent = worst + " ms";
+      document.getElementById("net-jitter").textContent = jitter + " ms";
+
+      const dev = document.querySelector("#device-pills .pill.active").textContent;
+      const conn = document.querySelector("#conn-pills .pill.active").textContent;
+      const hist = JSON.parse(localStorage.getItem("cgp_net") || "[]");
+      hist.unshift({ time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), dev, conn, avg, jitter });
+      localStorage.setItem("cgp_net", JSON.stringify(hist.slice(0, 8)));
+      renderNetHistory();
+
+      btn.disabled = false;
+      btn.textContent = "🚀 Medir resposta da conexão (6 amostras)";
+    }
+
+    function renderNetHistory() {
+      const list = document.getElementById("net-history-list");
+      const hist = JSON.parse(localStorage.getItem("cgp_net") || "[]");
+      if (!hist.length) {
+        list.innerHTML = `<p class="note">Nenhum teste realizado ainda.</p>`;
+        return;
+      }
+      list.innerHTML = "";
+      hist.forEach(h => {
+        const div = document.createElement("div");
+        div.className = "saved-item";
+        div.innerHTML = `<span><strong>${h.dev} (${h.conn})</strong> às ${h.time}</span><span>Média: <strong>${h.avg} ms</strong> · Jitter: ${h.jitter} ms</span>`;
+        list.appendChild(div);
+      });
+    }
+
+    function clearNetHistory() {
+      localStorage.removeItem("cgp_net");
+      renderNetHistory();
+    }
+
+    function copiarChavePix() {
+      const chave = document.getElementById("chave-pix-texto").innerText.trim();
+      const btn = document.getElementById("btn-copiar-pix");
+      const msg = document.getElementById("msg-pix-copiado");
+
+      copyTextFallback(chave, () => {
+        btn.innerText = "✓ Copiado!";
+        btn.style.background = "#16a34a";
+        msg.style.display = "block";
+        setTimeout(() => {
+          btn.innerText = "📋 Copiar Chave";
+          btn.style.background = "";
+          msg.style.display = "none";
+        }, 4000);
+      });
+    }
+
+    function copyTextFallback(text, onSuccess) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => legacyCopy(text, onSuccess));
+      } else {
+        legacyCopy(text, onSuccess);
+      }
+    }
+
+    function legacyCopy(text, onSuccess) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (onSuccess) onSuccess();
+    }
+
+    /* ===== Tradução dos textos fora do dicionário (inclui os criados depois) ===== */
+    const FRASES = {"🤝 Apoie sem gastar": ["🤝 Support for free", "🤝 Apoya sin gastar"], "Mandar o site para a guilda já ajuda muito.": ["Sending the site to your guild already helps a lot.", "Enviar el sitio a tu clan ya ayuda mucho."], "📤 Compartilhar o site": ["📤 Share the site", "📤 Compartir el sitio"], "🏆 Mural de Apoiadores": ["🏆 Supporters Wall", "🏆 Muro de Apoyo"], "Seu apelido pode aparecer aqui": ["Your nickname could be here", "Tu apodo puede aparecer aquí"], "Só entra no mural quem pedir. Use apelido, nunca nome completo.": ["Only those who ask are listed. Use a nickname, never your full name.", "Solo aparece quien lo pide. Usa un apodo, nunca tu nombre completo."], "EM BREVE": ["COMING SOON", "PRONTO"], "👑 Central VIP": ["👑 Central VIP", "👑 Central VIP"], "Ideias em preparação. As funções principais continuam gratuitas.": ["Ideas in the works. The main features stay free.", "Ideas en preparación. Las funciones principales siguen gratis."], "Temas exclusivos": ["Exclusive themes", "Temas exclusivos"], "Pacotes extras": ["Extra packs", "Paquetes extra"], "Mais perfis de sensi": ["More sensi profiles", "Más perfiles de sensi"], "Área de benefícios": ["Benefits area", "Área de beneficios"], "O VIP ainda não está à venda. Não envie Pix em troca de VIP.": ["VIP is not on sale yet. Do not send Pix in exchange for VIP.", "El VIP aún no está a la venta. No envíes Pix a cambio de VIP."], "Link copiado!": ["Link copied!", "¡Enlace copiado!"], "Sem conexão. Verifique a internet e tente de novo.": ["No connection. Check your internet and try again.", "Sin conexión. Revisa tu internet e inténtalo de nuevo."], "Base inicial estimada por marca; o modelo ajuda a identificar seu aparelho, mas não representa medição individual.": ["Starting base estimated by brand; the model helps identify your device but is not an individual measurement.", "Base inicial estimada por marca; el modelo ayuda a identificar tu equipo, pero no es una medición individual."], "Importante: os 30 modelos estão catalogados, mas a base numérica é compartilhada por marca e jogo. Não são medições individuais nem configurações oficiais. Calibre no treinamento.": ["Important: the 30 models are listed, but the numbers are shared by brand and game. They are not individual measurements or official settings. Calibrate in training.", "Importante: los 30 modelos están catalogados, pero la base numérica se comparte por marca y juego. No son mediciones individuales ni ajustes oficiales. Calibra en entrenamiento."], "Não existe sensi universal. Teste no treinamento e ajuste poucos pontos por vez.": ["There is no universal sensitivity. Test in training and adjust a few points at a time.", "No existe una sensi universal. Prueba en entrenamiento y ajusta pocos puntos cada vez."], "Depois de testar no campo de treinamento, escolha qual controle está ajustando e registre o resultado. O site guarda o histórico deste aparelho e reduz o tamanho dos ajustes quando você repete o mesmo tipo de correção.": ["After testing in the training ground, pick the control you are adjusting and record the result. The site keeps this device's history and makes adjustments smaller when you repeat the same correction.", "Después de probar en el campo de entrenamiento, elige el control que ajustas y registra el resultado. El sitio guarda el historial de este equipo y reduce los ajustes cuando repites la misma corrección."], "Digite seu nome ou tag para gerar combinações prontas para copiar.": ["Type your name or tag to generate ready-to-copy combinations.", "Escribe tu nombre o tag para generar combinaciones listas para copiar."], "Importante: o navegador cronometra uma requisição opaca a um servidor externo; não consegue confirmar o status HTTP, não mede ping ICMP nem o ping real do servidor do jogo.": ["Important: the browser times an opaque request to an external server; it cannot confirm the HTTP status and measures neither ICMP ping nor the game server's real ping.", "Importante: el navegador cronometra una petición opaca a un servidor externo; no puede confirmar el estado HTTP y no mide el ping ICMP ni el ping real del servidor del juego."], "Use a mesma arma e mira": ["Use the same weapon and sight", "Usa la misma arma y mira"], "durante toda a sessão de testes no modo Treinamento.": ["during the whole test session in Training mode.", "durante toda la sesión de pruebas en modo Entrenamiento."], "Observe o comportamento do tiro:": ["Watch how your shot behaves:", "Observa cómo se comporta el disparo:"], "veja se a mira ultrapassa a cabeça ou gruda abaixo do alvo.": ["see whether your aim goes over the head or sticks below the target.", "mira si pasa por encima de la cabeza o se queda debajo del objetivo."], "Altere somente um controle por vez": ["Change only one control at a time", "Cambia solo un control cada vez"], ", em passos pequenos de 2 a 5 pontos.": [", in small steps of 2 to 5 points.", ", en pasos pequeños de 2 a 5 puntos."], "Repita o teste antes de mexer em outro valor": ["Repeat the test before changing another value", "Repite la prueba antes de tocar otro valor"], "; se o encaixe piorar, volte ao número anterior.": ["; if your aim gets worse, go back to the previous number.", "; si empeora, vuelve al número anterior."], "Não copie DPI ou HUD de outro aparelho": ["Don't copy another device's DPI or HUD", "No copies la DPI o el HUD de otro equipo"], "como se fossem universais — telas têm taxas de amostragem de toque diferentes.": ["as if they were universal — screens have different touch sampling rates.", "como si fueran universales: las pantallas tienen distintas tasas de muestreo táctil."], "Dicas gratuitas para organizar seus treinos. Sem apostas, sem modificações proibidas nos arquivos do jogo e sem recompensas aleatórias.": ["Free tips to organize your training. No betting, no forbidden game file mods and no random rewards.", "Consejos gratis para organizar tus entrenamientos. Sin apuestas, sin modificaciones prohibidas de archivos del juego y sin recompensas aleatorias."], "Todas as ferramentas de sensibilidade, calibração, gerador de nicks e teste de rede são": ["All sensitivity, calibration, nickname and network test tools are", "Todas las herramientas de sensibilidad, calibración, nicks y prueba de red son"], "100% gratuitas": ["100% free", "100% gratuitas"], ". Se o painel ajudou nos seus treinos, apoie o projeto com qualquer valor a partir de": [". If the panel helped your training, support the project with any amount from", ". Si el panel te ayudó a entrenar, apoya el proyecto con cualquier valor desde"], "para manter o site no ar e financiar novas atualizações!": ["to keep the site online and fund new updates!", "para mantener el sitio en línea y financiar nuevas actualizaciones."], "Sugestões de apoio: R$ 1, R$ 2, R$ 5 ou outro valor voluntário. Escolha o valor diretamente no aplicativo do seu banco.": ["Suggested support: R$ 1, R$ 2, R$ 5 or any voluntary amount. Choose it in your banking app.", "Sugerencias de apoyo: R$ 1, R$ 2, R$ 5 u otro valor voluntario. Elígelo en la app de tu banco."], "✓ Chave Pix copiada! Abra o app do seu banco e cole na área Pix.": ["✓ Pix key copied! Open your banking app and paste it in the Pix area.", "✓ ¡Clave Pix copiada! Abre la app de tu banco y pégala en la sección Pix."], "Apoio totalmente voluntário. O acesso às ferramentas principais continua livre para todos.": ["Support is fully voluntary. The main tools stay free for everyone.", "El apoyo es totalmente voluntario. Las herramientas principales siguen libres para todos."], "👑 Central VIP — lançamento futuro": ["👑 Central VIP — coming later", "👑 Central VIP — próximo lanzamiento"], "O VIP está em preparação. A ideia é oferecer materiais extras, temas e ferramentas avançadas, mantendo as funções principais gratuitas.": ["VIP is being prepared. The idea is to offer extra material, themes and advanced tools while the main features stay free.", "El VIP está en preparación. La idea es ofrecer material extra, temas y herramientas avanzadas, manteniendo gratis las funciones principales."], "Pacotes extras e materiais exclusivos.": ["Extra packs and exclusive material.", "Paquetes extra y material exclusivo."], "Perfis e recursos adicionais de personalização.": ["Additional profiles and customization features.", "Perfiles y opciones adicionales de personalización."], "Área organizada para acompanhar os benefícios.": ["An organized area to follow your benefits.", "Un área organizada para seguir los beneficios."], "Ainda não há checkout, confirmação de pagamento ou desbloqueio automático. Não envie Pix em troca de VIP até que o sistema oficial esteja ativo e validado com um responsável legal.": ["There is no checkout, payment confirmation or automatic unlock yet. Do not send Pix for VIP until the official system is active and validated with a legal guardian.", "Todavía no hay pago, confirmación ni desbloqueo automático. No envíes Pix a cambio de VIP hasta que el sistema oficial esté activo y validado con un responsable legal."], "Ferramentas gratuitas para apoiar seus treinos. Os perfis de sensibilidade são estimativas iniciais, não configurações oficiais.": ["Free tools to support your training. Sensitivity profiles are starting estimates, not official settings.", "Herramientas gratis para apoyar tus entrenamientos. Los perfiles de sensibilidad son estimaciones iniciales, no ajustes oficiales."], "Sobre o Central Gamer Pro": ["About Central Gamer Pro", "Sobre Central Gamer Pro"], "Política de Privacidade": ["Privacy Policy", "Política de Privacidad"], "Termos de Uso": ["Terms of Use", "Términos de Uso"], "Contato e suporte": ["Contact and support", "Contacto y soporte"], "O Central Gamer Pro reúne ferramentas simples para jogadores: gerador de valores iniciais de sensibilidade, calibração manual com feedback, gerador de nicks, medição de resposta HTTP da conexão e orientações de treino.": ["Central Gamer Pro brings simple tools for players: starting sensitivity values, manual calibration with feedback, a nickname generator, HTTP connection response timing and training tips.", "Central Gamer Pro reúne herramientas simples para jugadores: valores iniciales de sensibilidad, calibración manual, generador de nicks, medición de respuesta HTTP y consejos de entrenamiento."], "O projeto é independente e não é afiliado, patrocinado ou oficialmente associado à Garena, Activision, Valve, Samsung, Motorola ou Xiaomi. Marcas e nomes de jogos pertencem aos seus respectivos titulares.": ["This is an independent project, not affiliated with, sponsored by or officially associated with Garena, Activision, Valve, Samsung, Motorola or Xiaomi. Brands and game names belong to their owners.", "El proyecto es independiente y no está afiliado, patrocinado ni asociado oficialmente a Garena, Activision, Valve, Samsung, Motorola o Xiaomi. Las marcas y nombres de juegos pertenecen a sus titulares."], "Versão:": ["Version:", "Versión:"], "31 de dezembro de 2026 — v5.": ["December 31, 2026 — v5.", "31 de diciembre de 2026 — v5."], "Dados armazenados no aparelho:": ["Data stored on your device:", "Datos guardados en el equipo:"], "Esta versão não exige cadastro. Perfis salvos, histórico de testes de rede e dados de calibração são armazenados localmente no navegador por meio de localStorage e podem ser apagados a qualquer momento pelo próprio usuário.": ["This version needs no sign-up. Saved profiles, network test history and calibration data are stored locally in your browser (localStorage) and you can delete them at any time.", "Esta versión no pide registro. Los perfiles, el historial de red y la calibración se guardan localmente en el navegador (localStorage) y puedes borrarlos cuando quieras."], "Link externo de bônus:": ["External bonus link:", "Enlace externo de bono:"], "existe apenas um acesso externo para o pacote completo de materiais extras. Ele pode exibir publicidade de terceiros. As ferramentas principais não dependem desse link.": ["there is only one external link, for the full extra pack. It may show third-party ads. The main tools don't depend on it.", "hay un solo enlace externo, para el paquete completo de extras. Puede mostrar publicidad de terceros. Las herramientas principales no dependen de él."], "Ao utilizar o site, você concorda em usá-lo de forma lícita e responsável. As ferramentas são fornecidas para fins informativos e de apoio à organização dos treinos.": ["By using the site you agree to use it lawfully and responsibly. The tools are provided for information and to help organize training.", "Al usar el sitio aceptas usarlo de forma legal y responsable. Las herramientas son informativas y de apoyo al entrenamiento."], "Os valores de sensibilidade são pontos de partida estimados, não configurações oficiais.": ["Sensitivity values are estimated starting points, not official settings.", "Los valores de sensibilidad son puntos de partida estimados, no ajustes oficiales."], "A calibração depende das avaliações manuais informadas pelo usuário; o site não lê dados internos do jogo.": ["Calibration depends on your manual feedback; the site does not read game data.", "La calibración depende de tus valoraciones; el sitio no lee datos del juego."], "Para dúvidas, sugestões ou feedback sobre as ferramentas, acompanhe as atualizações e interaja pelos comentários nos canais oficiais do projeto Central Gamer Pro 2027. Não envie dados pessoais ou informações sensíveis em espaços públicos.": ["For questions or feedback, follow the updates and comment on the official Central Gamer Pro 2027 channels. Don't post personal or sensitive data in public.", "Para dudas o sugerencias, sigue las novedades y comenta en los canales oficiales de Central Gamer Pro 2027. No publiques datos personales o sensibles."], "© 2026 Central Gamer Pro v5. Projeto independente.": ["© 2026 Central Gamer Pro v5. Independent project.", "© 2026 Central Gamer Pro v5. Proyecto independiente."], "Geral": ["General", "General"], "Ponto Vermelho": ["Red Dot", "Punto Rojo"], "Mira 2x": ["2x Scope", "Mira 2x"], "Mira 4x": ["4x Scope", "Mira 4x"], "Mira AWM": ["AWM Scope", "Mira AWM"], "Olhadinha": ["Free Look", "Mirar alrededor"], "Padrão": ["Standard", "Estándar"], "Mira (ADS)": ["Aim (ADS)", "Mira (ADS)"], "Mira Tática": ["Tactical Scope", "Mira Táctica"], "Giroscópio": ["Gyroscope", "Giroscopio"], "Pequeno · 2 pts": ["Small · 2 pts", "Pequeño · 2 pts"], "Médio · 3 pts": ["Medium · 3 pts", "Medio · 3 pts"], "Maior · 5 pts": ["Large · 5 pts", "Grande · 5 pts"], "Testes registrados: 0 — Aguardando teste": ["Tests recorded: 0 — Waiting for a test", "Pruebas registradas: 0 — Esperando prueba"], "Ainda não há resultados de calibração para esta combinação.": ["No calibration results for this combination yet.", "Aún no hay resultados de calibración para esta combinación."], "Último teste marcado como ideal. Salve o perfil para não perder.": ["Last test marked as ideal. Save the profile so you don't lose it.", "Última prueba marcada como ideal. Guarda el perfil."], "Ajuste aplicado automaticamente com base no seu feedback.": ["Adjustment applied from your feedback.", "Ajuste aplicado según tu valoración."], "Nenhum perfil salvo ainda.": ["No saved profiles yet.", "Aún no hay perfiles guardados."], "Carregar": ["Load", "Cargar"], "Excluir": ["Delete", "Eliminar"], "⬇ Exportar backup": ["⬇ Export backup", "⬇ Exportar copia"], "⬆ Importar backup": ["⬆ Import backup", "⬆ Importar copia"], "O backup contém somente os perfis salvos neste navegador. Guarde o arquivo em local seguro.": ["The backup only holds profiles saved in this browser. Keep the file safe.", "La copia solo contiene los perfiles de este navegador. Guárdala en un lugar seguro."], "Copiar": ["Copy", "Copiar"], "✓ Copiado": ["✓ Copied", "✓ Copiado"], "✓ Copiado!": ["✓ Copied!", "✓ ¡Copiado!"], "📋 Copiar Chave": ["📋 Copy Key", "📋 Copiar Clave"], "Aesthetic": ["Aesthetic", "Estético"], "Minimalista": ["Minimalist", "Minimalista"], "Dados móveis (4G/5G)": ["Mobile data (4G/5G)", "Datos móviles (4G/5G)"], "Cabo / Ethernet": ["Cable / Ethernet", "Cable / Ethernet"], "Nenhum teste realizado ainda.": ["No tests yet.", "Aún no hay pruebas."], "⏳ Medindo 6 amostras...": ["⏳ Measuring 6 samples...", "⏳ Midiendo 6 muestras..."], "🚀 Medir resposta da conexão (6 amostras)": ["🚀 Measure connection response (6 samples)", "🚀 Medir respuesta de conexión (6 muestras)"], "Média:": ["Average:", "Promedio:"], "Sensibilidade copiada!": ["Sensitivity copied!", "¡Sensibilidad copiada!"], "Excluir este perfil salvo?": ["Delete this saved profile?", "¿Eliminar este perfil?"], "Apagar todos os perfis salvos neste aparelho?": ["Delete all profiles saved on this device?", "¿Borrar todos los perfiles de este equipo?"], "Você ainda não tem perfis salvos para exportar.": ["You have no saved profiles to export.", "No tienes perfiles para exportar."], "Não foi possível exportar os perfis deste navegador.": ["Couldn't export the profiles.", "No se pudieron exportar los perfiles."], "O backup é muito grande. Selecione um arquivo de até 2 MB.": ["The backup is too large. Pick a file up to 2 MB.", "La copia es muy grande. Elige un archivo de hasta 2 MB."], "Esse arquivo não parece ser um backup válido do Central Gamer Pro.": ["This file doesn't look like a valid Central Gamer Pro backup.", "Este archivo no parece una copia válida."], "Não foi possível ler o arquivo selecionado.": ["Couldn't read the file.", "No se pudo leer el archivo."], "Ex: Silva, Striker, Pro...": ["E.g. Silva, Striker, Pro...", "Ej.: Silva, Striker, Pro..."], "Selecionar backup de perfis": ["Select profile backup", "Seleccionar copia de perfiles"]};
+    let idioma = "PT";
+    const originais = new WeakMap(); // nó -> {pt, visto}
+    function traduz(txt) {
+      if (idioma === "PT") return txt;
+      const i = idioma === "EN" ? 0 : 1, chave = txt.replace(/\s+/g, " ").trim();
+      if (!chave) return txt;
+      if (FRASES[chave]) return txt.replace(txt.trim(), () => FRASES[chave][i]);
+      return txt
+        .replace(/Testes registrados: (\d+) — Passo adaptativo atual:/, (m, n) => (i ? "Pruebas registradas: " : "Tests recorded: ") + n + (i ? " — Paso actual:" : " — Current step:"))
+        .replace(/(\d+) perfil\(is\) importado\(s\)\. O limite local é de 10 perfis\./, (m, n) => n + (i ? " perfil(es) importado(s). El límite es 10." : " profile(s) imported. The limit is 10."))
+        .replace(/\(Dados móveis/, i ? "(Datos móviles" : "(Mobile data")
+        .replace(/\bàs (?=\d)/, i ? "a las " : "at ")
+        .replace(/(Geral|Ponto Vermelho|Mira \(ADS\)|Mira Tática|Mira 2x|Mira 4x|Mira AWM|Olhadinha|Padrão|Giroscópio):/g, (m, k) => FRASES[k][i] + ":");
+    }
+    function trocar(alvo, ler, gravar) {
+      let o = originais.get(alvo);
+      if (!o || o.visto !== ler()) o = { pt: ler() }; // texto novo escrito pelo site
+      o.visto = traduz(o.pt); originais.set(alvo, o);
+      if (ler() !== o.visto) gravar(o.visto);
+    }
+    const observador = new MutationObserver(() => traduzirPagina());
+    function traduzirPagina() {
+      observador.disconnect();
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) {
+        if (n.parentElement.closest("script,style,#nick-results span,.pix-key")) continue;
+        trocar(n, () => n.nodeValue, v => { n.nodeValue = v; });
+      }
+      const campo = document.getElementById("nick-input");
+      trocar(campo, () => campo.placeholder, v => { campo.placeholder = v; });
+      document.documentElement.lang = { PT: "pt-BR", EN: "en", ES: "es" }[idioma];
+      observador.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+    const alertaOriginal = window.alert.bind(window), confirmaOriginal = window.confirm.bind(window);
+    window.alert = m => alertaOriginal(traduz(String(m)));
+    window.confirm = m => confirmaOriginal(traduz(String(m)));
+
+    function renderMural() {
+      const mural = document.getElementById("mural");
+      (APOIADORES.length ? APOIADORES : ["Seu apelido pode aparecer aqui"]).forEach(nome => {
+        const item = document.createElement("span"); item.textContent = nome; mural.appendChild(item);
+      });
+    }
+    function compartilharSite() {
+      const url = location.href.split("#")[0];
+      if (navigator.share) navigator.share({ title: "Central Gamer Pro 2027", url }).catch(() => {});
+      else copyTextFallback(url, () => alert("Link copiado!"));
+    }
+
+    function setLang(lang, el) {
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      const dict = translations[lang];
+      if (!dict) return;
+      document.querySelectorAll("[data-i18n]").forEach(node => {
+        const key = node.getAttribute("data-i18n");
+        if (dict[key]) node.textContent = dict[key];
+      });
+      idioma = lang;
+      try { localStorage.setItem("cgp_lang", lang); } catch (e) {}
+      traduzirPagina();
+    }
+
+    // O bônus só aparece quando o link do encurtador estiver preenchido
+    const bonusPronto = /^https:\/\//i.test(BONUS_PACK_URL) && !BONUS_PACK_URL.includes("SEU_LINK");
+    document.getElementById("bonus-completo").hidden = !bonusPronto;
+    document.querySelectorAll('a[href="#bonus-completo"]').forEach(a => a.hidden = !bonusPronto);
+    if (EMAIL_CONTATO) {
+      const p = document.getElementById("contato-email"), a = p.querySelector("a");
+      a.textContent = EMAIL_CONTATO; a.href = "mailto:" + EMAIL_CONTATO; p.hidden = false;
+    }
+
+    // Guarda os textos originais em português, para o botão PT restaurar tudo
+    document.querySelectorAll("[data-i18n]").forEach(node => {
+      const key = node.getAttribute("data-i18n");
+      if (!(key in translations.PT)) translations.PT[key] = node.textContent;
+    });
+
+    renderMural();
+    populateModels();
+    populateCalibControls();
+    generateSensi();
+    renderProfiles();
+    generateNicks();
+    renderNetHistory();
+    traduzirPagina();
+    // reabre no último idioma escolhido
+    try {
+      const salvo = localStorage.getItem("cgp_lang");
+      const botao = [...document.querySelectorAll(".lang-btn")].find(b => b.textContent.includes(salvo));
+      if (salvo && botao) setLang(salvo, botao);
+    } catch (e) {}
+  </script>
+</body>
+</html>
